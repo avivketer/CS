@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lead Routing Flowchart</title>
+    <title>Caesarstone Lead Routing Flowchart</title>
     
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -71,15 +71,16 @@
         function LeadFlow() {
           return (
             <div className="min-h-screen bg-slate-50 p-6 md:p-12 font-sans text-slate-800 flex justify-center">
-              <div className="max-w-6xl w-full">
+              <div className="max-w-7xl w-full">
                 
                 {/* Header */}
                 <div className="mb-12 text-center">
                   <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
-                    User Registration & Routing Logic
+                    Caesarstone Studio Websites
+                    <span className="block text-2xl mt-2 text-slate-700">Registration & Routing Logic</span>
                   </h1>
                   <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                    A visual guide to how our system captures users, checks Salesforce, and intelligently routes them as either New Leads or Existing Contacts.
+                    A visual guide to how the USA, Canada, and Australia Studio websites capture users, check existing CRM data, and intelligently route leads.
                   </p>
                 </div>
 
@@ -89,7 +90,7 @@
                     <div className="bg-slate-800 text-white p-3 rounded-full mr-4 shadow-md">
                       <DoorOpen size={28} />
                     </div>
-                    <h2 className="text-2xl font-bold text-slate-800">STAGE 1: The Front Door</h2>
+                    <h2 className="text-2xl font-bold text-slate-800">STAGE 1: Sign Up Form</h2>
                   </div>
                   
                   <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -133,7 +134,7 @@
                   </div>
                 </section>
 
-                <ConnectionArrow label="System takes Email & Phone" />
+                <ConnectionArrow label="Studio website takes Email & Phone" />
 
                 {/* STAGE 2 */}
                 <section className="mb-12 relative">
@@ -141,15 +142,15 @@
                     <div className="bg-purple-600 text-white p-3 rounded-full mr-4 shadow-md">
                       <Database size={28} />
                     </div>
-                    <h2 className="text-2xl font-bold text-slate-800">STAGE 2: The System Check</h2>
+                    <h2 className="text-2xl font-bold text-slate-800">STAGE 2: CRM Data Check</h2>
                   </div>
 
                   <Card className="max-w-4xl mx-auto bg-gradient-to-br from-purple-50 to-white border-purple-100">
                     <div className="p-6 text-center border-b border-purple-100">
                       <Search className="mx-auto text-purple-500 mb-3" size={32} />
-                      <h3 className="text-xl font-bold text-purple-900 mb-2">"Do we already know this person?"</h3>
+                      <h3 className="text-xl font-bold text-purple-900 mb-2">"Do we already know this lead?"</h3>
                       <p className="text-purple-700 max-w-xl mx-auto">
-                        The system checks the Salesforce CRM using the provided Email and Phone. Regional rules determine <i>where</i> it looks.
+                        The Studio website checks existing data in the Salesforce CRM using the provided Email and Phone. Regional rules determine <i>where</i> it looks.
                       </p>
                     </div>
                     <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-purple-100">
@@ -158,9 +159,9 @@
                           <Badge color="blue">🇺🇸/🇨🇦 NA Rule</Badge>
                         </div>
                         <p className="text-sm text-slate-600 leading-relaxed">
-                          System checks for contacts sorted into the <strong className="text-blue-700">A_D</strong> or <strong className="text-blue-700">Tile_Installer</strong> record types. 
+                          Studio website checks for contacts sorted into the <strong className="text-blue-700">A_D</strong> or <strong className="text-blue-700">Tile_Installer</strong> record types. 
                           <br/><br/>
-                          <span className="text-xs italic text-slate-500 border-l-2 border-slate-300 pl-2">Example: If they exist as a 'Builder', they are ignored and treated as new.</span>
+                          <span className="text-xs italic text-slate-500 border-l-2 border-slate-300 pl-2">Example: If they exist as a 'Builder', they are not searched for and are open as a new lead.</span>
                         </p>
                       </div>
                       <div className="p-6">
@@ -168,7 +169,9 @@
                           <Badge color="green">🇦🇺 AUS Rule</Badge>
                         </div>
                         <p className="text-sm text-slate-600 leading-relaxed">
-                          System checks for contacts across <strong className="text-emerald-700">6 different allowed profile record types</strong> to find a match.
+                          Studio website checks for contacts across <strong className="text-emerald-700">6 different profile record types</strong> to find a match:
+                          <br/><br/>
+                          <strong className="text-emerald-700">A&D, Builder, Developer, Fabricator, Retailer,</strong> or <strong className="text-emerald-700">Tract Home</strong>.
                         </p>
                       </div>
                     </div>
@@ -183,154 +186,238 @@
                     <div className="bg-slate-800 text-white p-3 rounded-full mr-4 shadow-md">
                       <RefreshCw size={28} />
                     </div>
-                    <h2 className="text-2xl font-bold text-slate-800">STAGE 3: The Two Paths</h2>
+                    <h2 className="text-2xl font-bold text-slate-800">STAGE 3: Sign Up Form Second Step</h2>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+                  <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
                     
-                    {/* PATH A: NO MATCH */}
-                    <div className="flex flex-col relative">
-                      <div className="bg-rose-50 border-t-4 border-t-rose-500 rounded-xl shadow-sm border border-rose-100 p-6 flex-grow">
-                        <div className="flex items-center gap-3 mb-4 pb-4 border-b border-rose-200">
-                          <div className="bg-rose-100 text-rose-600 p-2 rounded-lg">
-                            <UserX size={24} />
-                          </div>
-                          <div>
-                            <Badge color="red">PATH A</Badge>
-                            <h3 className="text-xl font-bold text-rose-900 mt-1">NO MATCH</h3>
-                          </div>
-                        </div>
-                        
-                        <p className="text-slate-600 mb-6 text-sm">
-                          System determines this is a brand new person (or they were blocked by the strict NA record type rules).
-                        </p>
+                    {/* --- USA / CAN COLUMN --- */}
+                    <div className="flex flex-col gap-6">
+                       <div className="flex items-center justify-center gap-3 p-4 bg-blue-100 rounded-xl border border-blue-200 shadow-sm">
+                           <Globe className="text-blue-600" size={28} />
+                           <h3 className="text-2xl font-bold text-blue-900">USA & CAN Studio Flow</h3>
+                       </div>
 
-                        <div className="bg-white rounded-lg p-4 shadow-sm border border-slate-200 mb-6 relative">
-                          <div className="absolute -top-3 left-4 bg-slate-800 text-white text-xs font-bold px-2 py-0.5 rounded">Screen 2</div>
-                          <p className="text-sm font-medium text-slate-700 mb-2 mt-2">User is asked to type in:</p>
-                          <ul className="space-y-2">
-                            {['Company Name', 'State', '"I Am A..." (Role)'].map((item) => (
-                              <li key={item} className="flex items-center gap-2 text-sm bg-slate-50 p-2 rounded border border-slate-100 text-slate-600">
-                                <Building2 size={14} className="text-slate-400" /> {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                       {/* NA: PATH A */}
+                       <Card className="bg-rose-50 border-t-4 border-t-rose-500 p-6 flex flex-col shadow-sm">
+                          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-rose-200">
+                            <div className="bg-rose-100 text-rose-600 p-2 rounded-lg"><UserX size={24} /></div>
+                            <div>
+                              <Badge color="red">PATH A</Badge>
+                              <h4 className="text-xl font-bold text-rose-900 mt-1">NO MATCH</h4>
+                            </div>
+                          </div>
+                          
+                          <p className="text-slate-600 mb-6 text-sm">Studio website determines this is a brand new lead.</p>
 
-                        <div className="mt-auto">
-                          <div className="bg-emerald-100 border border-emerald-300 rounded-lg p-5 text-center shadow-inner relative overflow-hidden">
+                          <div className="bg-white rounded-lg p-4 shadow-sm border border-slate-200 mb-6 relative">
+                            <div className="absolute -top-3 left-4 bg-slate-800 text-white text-xs font-bold px-2 py-0.5 rounded">Screen 2</div>
+                            <p className="text-sm font-medium text-slate-700 mb-2 mt-2">User is asked to type in:</p>
+                            <ul className="space-y-2">
+                              {['Company Name', 'State', '"I Am A..." (Role)'].map((item) => (
+                                <li key={item} className="flex items-center gap-2 text-sm bg-slate-50 p-2 rounded border border-slate-100 text-slate-600">
+                                  <Building2 size={14} className="text-slate-400" /> {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="mt-auto bg-emerald-100 border border-emerald-300 rounded-lg p-5 text-center shadow-inner relative overflow-hidden">
                             <div className="absolute top-0 right-0 w-16 h-16 bg-emerald-200 rounded-bl-full opacity-50 -z-0"></div>
                             <UserPlus size={32} className="mx-auto text-emerald-600 mb-2 relative z-10" />
-                            <h4 className="font-bold text-emerald-900 text-lg relative z-10">🟢 NEW LEAD CREATED</h4>
-                            <p className="text-xs text-emerald-700 mt-2 relative z-10">
-                              System creates a brand new, unverified Lead record with all provided data.
-                            </p>
+                            <h5 className="font-bold text-emerald-900 text-lg relative z-10">🟢 NEW LEAD CREATED</h5>
+                            <p className="text-xs text-emerald-700 mt-2 relative z-10">Studio website creates a brand new, unverified Lead record with all provided data.</p>
                           </div>
-                        </div>
-                      </div>
-                    </div>
+                       </Card>
 
-                    {/* PATH B: MATCH FOUND */}
-                    <div className="flex flex-col relative">
-                      <div className="bg-blue-50 border-t-4 border-t-blue-500 rounded-xl shadow-sm border border-blue-100 p-6 flex-grow flex flex-col">
-                        <div className="flex items-center gap-3 mb-4 pb-4 border-b border-blue-200">
-                          <div className="bg-blue-100 text-blue-600 p-2 rounded-lg">
-                            <UserCheck size={24} />
+                       {/* NA: PATH B */}
+                       <Card className="bg-blue-50 border-t-4 border-t-blue-500 p-6 flex flex-col shadow-sm">
+                          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-blue-200">
+                            <div className="bg-blue-100 text-blue-600 p-2 rounded-lg"><UserCheck size={24} /></div>
+                            <div>
+                              <Badge color="blue">PATH B</Badge>
+                              <h4 className="text-xl font-bold text-blue-900 mt-1">MATCH FOUND</h4>
+                            </div>
                           </div>
-                          <div>
-                            <Badge color="blue">PATH B</Badge>
-                            <h3 className="text-xl font-bold text-blue-900 mt-1">MATCH FOUND</h3>
-                          </div>
-                        </div>
 
-                        <p className="text-slate-600 mb-6 text-sm">
-                          System recognizes an existing Active Contact and tries to connect their account.
-                        </p>
+                          <p className="text-slate-600 mb-6 text-sm">Studio website recognizes an existing Active Contact and tries to connect their account.</p>
 
-                        <div className="bg-white rounded-lg p-4 shadow-sm border border-slate-200 mb-6 relative">
-                          <div className="absolute -top-3 left-4 bg-slate-800 text-white text-xs font-bold px-2 py-0.5 rounded">Screen 2</div>
-                          <p className="text-sm font-medium text-slate-700 mb-3 mt-2">User is asked to confirm:</p>
-                          
-                          <div className="space-y-3">
-                            <div className="bg-slate-50 p-3 rounded border border-slate-200">
-                              <div className="flex items-center justify-between mb-1">
-                                <span className="text-sm font-bold text-slate-700 flex items-center gap-2">
+                          <div className="bg-white rounded-lg p-4 shadow-sm border border-slate-200 mb-6 relative">
+                            <div className="absolute -top-3 left-4 bg-slate-800 text-white text-xs font-bold px-2 py-0.5 rounded">Screen 2</div>
+                            <p className="text-sm font-medium text-slate-700 mb-3 mt-2">User is asked to confirm:</p>
+                            
+                            <div className="space-y-3">
+                              <div className="bg-slate-50 p-3 rounded border border-slate-200">
+                                <span className="text-sm font-bold text-slate-700 flex items-center gap-2 mb-2">
                                   <Building2 size={14} /> Company Name
                                 </span>
-                                <div className="group relative">
-                                  <Badge color="amber"><Lock size={10} className="inline mr-1"/> AUS Rule</Badge>
-                                  {/* Tooltip */}
-                                  <div className="absolute hidden group-hover:block w-48 bg-slate-800 text-white text-xs p-2 rounded -top-2 right-full mr-2 z-20">
-                                    If CRM knows user is an AUS Fabricator, this field is locked.
-                                  </div>
-                                </div>
+                                <input type="text" disabled className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700" value="Acme Corp (Editable)" />
                               </div>
-                              <input type="text" disabled className="w-full bg-slate-100 border border-slate-300 rounded px-2 py-1 text-xs text-slate-500" value="Acme Corp (Editable unless AUS Fabricator)" />
-                            </div>
-                            
-                            <div className="bg-slate-50 p-3 rounded border border-slate-200">
-                              <span className="text-sm font-bold text-slate-700 flex items-center gap-2 mb-1">
-                                 "I Am A..." (Role)
-                              </span>
-                              <select className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-600">
-                                <option>Confirm Role...</option>
-                              </select>
+                              <div className="bg-slate-50 p-3 rounded border border-slate-200">
+                                <span className="text-sm font-bold text-slate-700 flex items-center gap-2 mb-1">"I Am A..." (Role)</span>
+                                <select className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-600"><option>Confirm Role...</option></select>
+                              </div>
                             </div>
                           </div>
-                        </div>
 
-                        {/* Sub-Branching for Path B */}
-                        <div className="mt-4 border-t border-blue-200 pt-5">
-                          <h4 className="text-sm font-bold text-blue-900 mb-4 text-center">Final Decision Logic</h4>
-                          
-                          <div className="space-y-4">
-                            {/* Scenario 1 */}
-                            <div className="bg-white rounded border border-slate-200 p-3 shadow-sm flex items-center gap-4">
-                              <div className="flex-1">
-                                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Scenario 1</span>
-                                <p className="text-sm font-medium text-slate-800">User keeps the same Company Name</p>
-                              </div>
-                              <div className="text-blue-500">➔</div>
-                              <div className="flex-1 bg-blue-100 text-blue-800 text-xs font-bold p-2 rounded text-center border border-blue-200">
-                                🔵 CONTACT UPDATED
-                              </div>
-                            </div>
-
-                            {/* Scenario 2 */}
-                            <div className="bg-white rounded border border-slate-200 shadow-sm overflow-hidden">
-                              <div className="p-3 bg-amber-50 border-b border-amber-100">
-                                <span className="text-xs font-bold text-amber-700 uppercase tracking-wider block mb-1">Scenario 2</span>
-                                <p className="text-sm font-medium text-slate-800">User changes the Company Name</p>
-                              </div>
-                              
-                              <div className="p-3 bg-slate-50 border-b border-slate-100 flex items-center gap-2">
-                                 <AlertCircle size={16} className="text-amber-500" />
-                                 <span className="text-xs text-slate-600">System checks if "New Company" exists in CRM</span>
-                              </div>
-
-                              <div className="p-3 grid grid-cols-2 gap-2 text-center text-xs">
-                                <div className="flex flex-col h-full">
-                                  <span className="text-slate-500 mb-2 border-b pb-1">Exists</span>
-                                  <div className="bg-blue-100 text-blue-800 font-bold p-2 rounded border border-blue-200 mt-auto flex-grow flex items-center justify-center">
-                                    🔵 CONTACT UPDATED & LINKED
-                                  </div>
+                          {/* Scenarios Logic */}
+                          <div className="mt-4 border-t border-blue-200 pt-5">
+                            <h5 className="text-sm font-bold text-blue-900 mb-4 text-center">Final Decision Logic</h5>
+                            <div className="space-y-4">
+                              <div className="bg-white rounded border border-slate-200 p-3 shadow-sm flex items-center gap-4">
+                                <div className="flex-1">
+                                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Scenario 1</span>
+                                  <p className="text-sm font-medium text-slate-800">User keeps the same Company Name</p>
                                 </div>
-                                <div className="flex flex-col h-full border-l border-slate-100 pl-2">
-                                  <span className="text-slate-500 mb-2 border-b pb-1">Does NOT Exist</span>
-                                  <div className="bg-emerald-100 text-emerald-800 font-bold p-2 rounded border border-emerald-200 mt-auto flex-grow flex items-center justify-center relative group cursor-help">
-                                    🟢 NEW LEAD CREATED
-                                    <div className="absolute hidden group-hover:block w-40 bg-slate-800 text-white text-xs p-2 rounded bottom-full mb-2 left-1/2 -translate-x-1/2 z-20 font-normal">
-                                      Update abandoned to prevent messy data.
+                                <div className="text-blue-500">➔</div>
+                                <div className="flex-1 bg-blue-100 text-blue-800 text-xs font-bold p-2 rounded text-center border border-blue-200">
+                                  🔵 CONTACT UPDATED
+                                </div>
+                              </div>
+                              <div className="bg-white rounded border border-slate-200 shadow-sm overflow-hidden">
+                                <div className="p-3 bg-amber-50 border-b border-amber-100">
+                                  <span className="text-xs font-bold text-amber-700 uppercase tracking-wider block mb-1">Scenario 2</span>
+                                  <p className="text-sm font-medium text-slate-800">User changes the Company Name</p>
+                                </div>
+                                <div className="p-3 bg-slate-50 border-b border-slate-100 flex items-center gap-2">
+                                   <AlertCircle size={16} className="text-amber-500" />
+                                   <span className="text-xs text-slate-600">Studio website checks if "New Company" exists in CRM</span>
+                                </div>
+                                <div className="p-3 grid grid-cols-2 gap-2 text-center text-xs">
+                                  <div className="flex flex-col h-full">
+                                    <span className="text-slate-500 mb-2 border-b pb-1">Exists</span>
+                                    <div className="bg-blue-100 text-blue-800 font-bold p-2 rounded border border-blue-200 mt-auto flex-grow flex items-center justify-center">
+                                      🔵 CONTACT UPDATED & LINKED
+                                    </div>
+                                  </div>
+                                  <div className="flex flex-col h-full border-l border-slate-100 pl-2">
+                                    <span className="text-slate-500 mb-2 border-b pb-1">Does NOT Exist</span>
+                                    <div className="bg-emerald-100 text-emerald-800 font-bold p-2 rounded border border-emerald-200 mt-auto flex-grow flex items-center justify-center">
+                                      🟢 NEW LEAD CREATED
                                     </div>
                                   </div>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-
-                      </div>
+                       </Card>
                     </div>
+
+                    {/* --- AUS COLUMN --- */}
+                    <div className="flex flex-col gap-6">
+                       <div className="flex items-center justify-center gap-3 p-4 bg-emerald-100 rounded-xl border border-emerald-200 shadow-sm">
+                           <MapPin className="text-emerald-600" size={28} />
+                           <h3 className="text-2xl font-bold text-emerald-900">AUS Studio Flow</h3>
+                       </div>
+
+                       {/* AUS: PATH A */}
+                       <Card className="bg-rose-50 border-t-4 border-t-rose-500 p-6 flex flex-col shadow-sm">
+                          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-rose-200">
+                            <div className="bg-rose-100 text-rose-600 p-2 rounded-lg"><UserX size={24} /></div>
+                            <div>
+                              <Badge color="red">PATH A</Badge>
+                              <h4 className="text-xl font-bold text-rose-900 mt-1">NO MATCH</h4>
+                            </div>
+                          </div>
+                          
+                          <p className="text-slate-600 mb-6 text-sm">Studio website determines this is a brand new lead.</p>
+
+                          <div className="bg-white rounded-lg p-4 shadow-sm border border-slate-200 mb-6 relative">
+                            <div className="absolute -top-3 left-4 bg-slate-800 text-white text-xs font-bold px-2 py-0.5 rounded">Screen 2</div>
+                            <p className="text-sm font-medium text-slate-700 mb-2 mt-2">User is asked to type in:</p>
+                            <ul className="space-y-2">
+                              {['Company Name', 'State', '"I Am A..." (Role)'].map((item) => (
+                                <li key={item} className="flex items-center gap-2 text-sm bg-slate-50 p-2 rounded border border-slate-100 text-slate-600">
+                                  <Building2 size={14} className="text-slate-400" /> {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="mt-auto bg-emerald-100 border border-emerald-300 rounded-lg p-5 text-center shadow-inner relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-16 h-16 bg-emerald-200 rounded-bl-full opacity-50 -z-0"></div>
+                            <UserPlus size={32} className="mx-auto text-emerald-600 mb-2 relative z-10" />
+                            <h5 className="font-bold text-emerald-900 text-lg relative z-10">🟢 NEW LEAD CREATED</h5>
+                            <p className="text-xs text-emerald-700 mt-2 relative z-10">Studio website creates a brand new, unverified Lead record with all provided data.</p>
+                          </div>
+                       </Card>
+
+                       {/* AUS: PATH B */}
+                       <Card className="bg-blue-50 border-t-4 border-t-blue-500 p-6 flex flex-col shadow-sm">
+                          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-blue-200">
+                            <div className="bg-blue-100 text-blue-600 p-2 rounded-lg"><UserCheck size={24} /></div>
+                            <div>
+                              <Badge color="blue">PATH B</Badge>
+                              <h4 className="text-xl font-bold text-blue-900 mt-1">MATCH FOUND</h4>
+                            </div>
+                          </div>
+
+                          <p className="text-slate-600 mb-6 text-sm">Studio website recognizes an existing Active Contact and tries to connect their account.</p>
+
+                          <div className="bg-white rounded-lg p-4 shadow-sm border border-slate-200 mb-6 relative">
+                            <div className="absolute -top-3 left-4 bg-slate-800 text-white text-xs font-bold px-2 py-0.5 rounded">Screen 2</div>
+                            <p className="text-sm font-medium text-slate-700 mb-3 mt-2">User is asked to confirm:</p>
+                            
+                            <div className="space-y-3">
+                              <div className="bg-slate-50 p-3 rounded border border-slate-200">
+                                <span className="text-sm font-bold text-slate-700 flex items-center gap-2 mb-2">
+                                  <Building2 size={14} /> Company Name
+                                </span>
+                                <div className="bg-amber-100 text-amber-900 text-xs px-2 py-1.5 rounded mb-2 font-bold flex items-center gap-1.5 w-max border border-amber-300">
+                                  <Lock size={12} className="text-amber-700" /> Locked if CRM role is Fabricator
+                                </div>
+                                <input type="text" disabled className="w-full bg-slate-100 border border-slate-300 rounded px-2 py-1 text-xs text-slate-500" value="Acme Corp (Editable otherwise)" />
+                              </div>
+                              <div className="bg-slate-50 p-3 rounded border border-slate-200">
+                                <span className="text-sm font-bold text-slate-700 flex items-center gap-2 mb-1">"I Am A..." (Role)</span>
+                                <select className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-600"><option>Confirm Role...</option></select>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Scenarios Logic */}
+                          <div className="mt-4 border-t border-blue-200 pt-5">
+                            <h5 className="text-sm font-bold text-blue-900 mb-4 text-center">Final Decision Logic</h5>
+                            <div className="space-y-4">
+                              <div className="bg-white rounded border border-slate-200 p-3 shadow-sm flex items-center gap-4">
+                                <div className="flex-1">
+                                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Scenario 1</span>
+                                  <p className="text-sm font-medium text-slate-800">User keeps the same Company Name</p>
+                                </div>
+                                <div className="text-blue-500">➔</div>
+                                <div className="flex-1 bg-blue-100 text-blue-800 text-xs font-bold p-2 rounded text-center border border-blue-200">
+                                  🔵 CONTACT UPDATED
+                                </div>
+                              </div>
+                              <div className="bg-white rounded border border-slate-200 shadow-sm overflow-hidden">
+                                <div className="p-3 bg-amber-50 border-b border-amber-100">
+                                  <span className="text-xs font-bold text-amber-700 uppercase tracking-wider block mb-1">Scenario 2</span>
+                                  <p className="text-sm font-medium text-slate-800">User changes the Company Name</p>
+                                </div>
+                                <div className="p-3 bg-slate-50 border-b border-slate-100 flex items-center gap-2">
+                                   <AlertCircle size={16} className="text-amber-500" />
+                                   <span className="text-xs text-slate-600">Studio website checks if "New Company" exists in CRM</span>
+                                </div>
+                                <div className="p-3 grid grid-cols-2 gap-2 text-center text-xs">
+                                  <div className="flex flex-col h-full">
+                                    <span className="text-slate-500 mb-2 border-b pb-1">Exists</span>
+                                    <div className="bg-blue-100 text-blue-800 font-bold p-2 rounded border border-blue-200 mt-auto flex-grow flex items-center justify-center">
+                                      🔵 CONTACT UPDATED & LINKED
+                                    </div>
+                                  </div>
+                                  <div className="flex flex-col h-full border-l border-slate-100 pl-2">
+                                    <span className="text-slate-500 mb-2 border-b pb-1">Does NOT Exist</span>
+                                    <div className="bg-emerald-100 text-emerald-800 font-bold p-2 rounded border border-emerald-200 mt-auto flex-grow flex items-center justify-center">
+                                      🟢 NEW LEAD CREATED
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                       </Card>
+                    </div>
+
                   </div>
                 </section>
 
@@ -373,7 +460,7 @@
                           <h4 className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">
                             CRM Record Types Searched
                           </h4>
-                          <p className="text-xs text-slate-500 mb-3 -mt-1">Where the system looks for existing contacts</p>
+                          <p className="text-xs text-slate-500 mb-3 -mt-1">Where the Studio website looks for existing contacts</p>
                           <div className="flex flex-wrap gap-2">
                             {['A&D', 'Tile Installer'].map(type => (
                               <Badge key={type} color="blue">{type}</Badge>
@@ -403,12 +490,9 @@
                                 {role}
                               </span>
                             ))}
-                            {/* Fabricator with Lock Special Rule */}
-                            <span className="bg-amber-50 border border-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1.5 rounded shadow-sm flex items-center gap-1 group relative cursor-help">
+                            {/* Fabricator */}
+                            <span className="bg-amber-50 border border-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1.5 rounded shadow-sm flex items-center gap-1">
                               Fabricator <Lock size={12} className="text-amber-600" />
-                              <div className="absolute hidden group-hover:block w-40 bg-slate-800 text-white text-xs p-2 rounded bottom-full mb-1 left-1/2 -translate-x-1/2 z-20 font-normal text-center">
-                                Locks Company Name field
-                              </div>
                             </span>
                           </div>
                         </div>
@@ -417,7 +501,7 @@
                           <h4 className="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-3">
                             CRM Record Types Searched
                           </h4>
-                          <p className="text-xs text-slate-500 mb-3 -mt-1">Where the system looks for existing contacts</p>
+                          <p className="text-xs text-slate-500 mb-3 -mt-1">Where the Studio website looks for existing contacts</p>
                           <div className="flex flex-wrap gap-2">
                             {['A&D', 'Builder', 'Developer', 'Fabricator', 'Retailer', 'Tract Home'].map(type => (
                               <Badge key={type} color="green">{type}</Badge>
